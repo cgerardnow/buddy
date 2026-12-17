@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Buddy</title>
+<meta name="claude:search" content="A scripted chat between a child and a friendly robot AI, shown as a phone-style messaging screen. Press Start to watch it play, or switch to typing the answers yourself. The child names the robot, and the scene ends on a voice-mode screen.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F0F0F5;
+    --header-bg: #FFFFFF;
+    --bubble-ai: #FFFFFF;
+    --bubble-user: #34C759;
+    --text-ai: #1C1C1E;
+    --text-user: #FFFFFF;
+    --text-meta: #8E8E93;
+    --border: #E0E0E5;
+    --shadow: rgba(0,0,0,0.08);
+    --accent: #5E5CE6;
+    --bot-img: url('data:image/webp;base64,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');
+  }
+
+  html, body {
+    height: 100%; width: 100%;
+    background: var(--bg);
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* ── Control panel ───────────────────────────────── */
+  .controls {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #1C1C2E;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 200;
+    flex-wrap: wrap;
+  }
+
+  .controls label {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .controls input[type=range] {
+    width: 100px;
+    accent-color: var(--accent);
+  }
+
+  .btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-start {
+    background: #34C759;
+    color: white;
+  }
+
+  .btn-reset {
+    background: rgba(255,255,255,0.15);
+    color: white;
+  }
+
+  .controls select {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .controls select option { color: #1C1C1E; }
+
+  .speed-label {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 50px;
+  }
+
+  /* ── Header ──────────────────────────────────────── */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    position: fixed;
+    top: 52px; left: 0; right: 0;
+    z-index: 100;
+  }
+
+  .avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--bot-img) center / cover no-repeat, linear-gradient(135deg, #7C7CE8, #5E5CE6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .header-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-ai);
+  }
+
+  .header-status {
+    font-size: 12px;
+    color: #34C759;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #34C759;
+  }
+
+  /* ── Chat ────────────────────────────────────────── */
+  .chat {
+    position: fixed;
+    top: 122px;
+    bottom: 70px;
+    left: 0; right: 0;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .time-label {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-meta);
+    margin: 4px 0 12px;
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .row.visible { opacity: 1; transform: translateY(0); }
+  .row.user { flex-direction: row-reverse; }
+
+  .row-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bot-img) center / cover no-repeat, linear-gradient(135deg, #7C7CE8, #5E5CE6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .bubble {
+    max-width: 72%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 16px;
+    line-height: 1.45;
+    word-wrap: break-word;
+    min-height: 38px;
+  }
+
+  .row.ai .bubble {
+    background: var(--bubble-ai);
+    color: var(--text-ai);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+
+  .row.user .bubble {
+    background: var(--bubble-user);
+    color: var(--text-user);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Typing indicator */
+  .typing-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .typing-row.visible { opacity: 1; }
+
+  .typing-bubble {
+    background: var(--bubble-ai);
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #8E8E93;
+    animation: bounce 1.2s ease infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* ── Input bar (decorative) ──────────────────────── */
+  .input-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px 16px 20px;
+    background: var(--header-bg);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .input-field {
+    flex: 1;
+    background: #F2F2F7;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 9px 16px;
+    font-size: 16px;
+    color: var(--text-ai);
+    font-family: inherit;
+    outline: none;
+  }
+  .input-field::placeholder { color: var(--text-meta); }
+  .input-field:focus { border-color: var(--accent); }
+  .input-field:disabled { opacity: 0.7; }
+
+  .send-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .send-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .send-btn svg { width: 16px; height: 16px; fill: white; }
+
+  /* ── Voice overlay ───────────────────────────────── */
+  .voice-overlay {
+    position: fixed; inset: 0;
+    background: linear-gradient(160deg, #1C1C2E 0%, #2C2C4E 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 28px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s ease;
+    z-index: 150;
+  }
+
+  .voice-overlay.visible { opacity: 1; }
+
+  .voice-avatar {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--bot-img) center / cover no-repeat, radial-gradient(circle at 38% 38%, #7C7CE8, #5E5CE6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+    animation: pulse-ring 2.4s ease infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 16px rgba(94,92,230,0.15), 0 0 0 32px rgba(94,92,230,0.08); }
+    50% { box-shadow: 0 0 0 22px rgba(94,92,230,0.2), 0 0 0 44px rgba(94,92,230,0.10); }
+  }
+
+  .voice-name { font-size: 26px; font-weight: 600; color: #FFFFFF; }
+  .voice-status { font-size: 15px; color: rgba(255,255,255,0.55); }
+
+  .voice-bars {
+    display: flex; align-items: center; gap: 5px; height: 32px;
+  }
+
+  .bar {
+    width: 4px; border-radius: 2px;
+    background: rgba(94,92,230,0.7);
+    animation: wave 1.1s ease infinite;
+  }
+  .bar:nth-child(1){height:10px;animation-delay:0s}
+  .bar:nth-child(2){height:22px;animation-delay:.15s}
+  .bar:nth-child(3){height:30px;animation-delay:.3s}
+  .bar:nth-child(4){height:18px;animation-delay:.45s}
+  .bar:nth-child(5){height:26px;animation-delay:.6s}
+  .bar:nth-child(6){height:12px;animation-delay:.75s}
+  .bar:nth-child(7){height:20px;animation-delay:.9s}
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* Reset hint on voice screen */
+  .voice-hint {
+    position: absolute;
+    bottom: 80px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+  }
+</style>
+</head>
+<body>
+
+<!-- Control panel -->
+<div class="controls">
+  <button class="btn btn-start" id="startBtn" onclick="startScene()">▶ Start</button>
+  <button class="btn btn-reset" onclick="resetScene()">↺ Reset</button>
+  <label>Speed:</label>
+  <input type="range" id="speedSlider" min="1" max="5" value="3" step="1">
+  <span class="speed-label" id="speedLabel">Normal</span>
+  <label>Mode:</label>
+  <select id="modeSelect">
+    <option value="demo">Auto demo</option>
+    <option value="type">Type the answers</option>
+  </select>
+</div>
+
+<!-- Chat header -->
+<div class="header">
+  <div class="avatar"></div>
+  <div>
+    <div class="header-name" id="headerName">Your New AI Friend</div>
+    <div class="header-status"><span class="status-dot"></span>Active now</div>
+  </div>
+</div>
+
+<!-- Chat -->
+<div class="chat" id="chat">
+  <div class="time-label">Today</div>
+  <div class="typing-row" id="typing">
+    <div class="row-avatar"></div>
+    <div class="typing-bubble">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Input bar -->
+<div class="input-bar">
+  <input class="input-field" id="inputField" type="text" autocomplete="off" placeholder="Message Your New AI Friend…" disabled>
+  <button class="send-btn" id="sendBtn" aria-label="Send" disabled>
+    <svg viewBox="0 0 24 24"><path d="M2 21L23 12 2 3v7l15 2-15 2v7z"/></svg>
+  </button>
+</div>
+
+<!-- Voice overlay -->
+<div class="voice-overlay" id="voiceOverlay">
+  <div class="voice-avatar"></div>
+  <div class="voice-name" id="voiceName">Buddy</div>
+  <div class="voice-bars">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+  <div class="voice-status">Voice mode · Listening…</div>
+  <div class="voice-hint">Press Reset to go again</div>
+</div>
+
+<script>
+// ── Keep header and chat below the control bar, even when it wraps on a phone ──
+function layoutBars() {
+  const controlsH = document.querySelector('.controls').offsetHeight;
+  const header = document.querySelector('.header');
+  header.style.top = controlsH + 'px';
+  document.getElementById('chat').style.top = (controlsH + header.offsetHeight) + 'px';
+}
+window.addEventListener('resize', layoutBars);
+window.addEventListener('load', layoutBars);
+layoutBars();
+
+// ── Speed settings ──────────────────────────────────────────────
+const SPEEDS = {
+  1: { label: 'Slow',    charDelay: 90,  aiThink: 3000, afterMsg: 600 },
+  2: { label: 'Steady',  charDelay: 70,  aiThink: 2500, afterMsg: 500 },
+  3: { label: 'Normal',  charDelay: 55,  aiThink: 2000, afterMsg: 400 },
+  4: { label: 'Fast',    charDelay: 35,  aiThink: 1400, afterMsg: 300 },
+  5: { label: 'V.Fast',  charDelay: 18,  aiThink: 900,  afterMsg: 200 },
+};
+
+const slider = document.getElementById('speedSlider');
+const speedLabel = document.getElementById('speedLabel');
+
+slider.addEventListener('input', () => {
+  speedLabel.textContent = SPEEDS[slider.value].label;
+});
+
+function getSpeed() { return SPEEDS[slider.value]; }
+
+// ── Script ───────────────────────────────────────────────────────
+const SCRIPT = [
+  { from: 'ai',   text: 'Hello Charlie. I\'m Your New AI Friend. I can help you with lots of things. Wanna start by saying hello and getting to know each other?' },
+  { from: 'user', text: 'Hello.' },
+  { from: 'ai',   text: 'Hi Charlie. Tell me about yourself. For example, what games do you like to play?' },
+  { from: 'user', text: 'I play a space game in this world I created with Benji.' },
+  { from: 'ai',   text: 'That sounds awesome. Does it involve imaginary lightsabers?' },
+  { from: 'user', text: 'Yes!' },
+  { from: 'ai',   text: 'So do you want to give me a name as your new friend?' },
+  { from: 'user', text: 'YOUR NAME IS BUDDY.', onSend: renameBot },
+  { from: 'ai',   text: 'Cool. Do you want to switch to voice mode. It\'s kind of more friendly that way.' },
+  { from: 'user', text: 'OK! Yeah!' },
+  { from: 'voice' },
+];
+
+// In "Type the answers" mode the robot takes whatever name is typed,
+// e.g. "your name is Sparky" -> Sparky. The auto demo always gives Buddy.
+function extractName(text) {
+  let t = text.trim();
+  const m = t.match(/(?:your name is|your name's|you're called|you are called|call you|name you|you're|you are)\s+(.+)/i);
+  if (m) t = m[1];
+  t = t.replace(/^["'“‘]+|["'”’.!?,\s]+$/g, '').slice(0, 24).trim();
+  if (!t) return 'Buddy';
+  if (t === t.toUpperCase() || t === t.toLowerCase()) {
+    t = t.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  }
+  return t;
+}
+
+function renameBot(text) {
+  const name = getMode() === 'type' ? extractName(text) : 'Buddy';
+  document.getElementById('headerName').textContent = name;
+  document.getElementById('voiceName').textContent = name;
+  inputField.placeholder = `Message ${name}…`;
+}
+
+// ── DOM helpers ──────────────────────────────────────────────────
+const chat = document.getElementById('chat');
+const typing = document.getElementById('typing');
+
+const inputField = document.getElementById('inputField');
+const sendBtn = document.getElementById('sendBtn');
+const modeSelect = document.getElementById('modeSelect');
+function getMode() { return modeSelect.value; }
+
+// ── Waiting for a typed answer ───────────────────────────────────
+let pendingAnswer = null;
+
+function waitForAnswer() {
+  return new Promise(resolve => {
+    pendingAnswer = resolve;
+    inputField.disabled = false;
+    sendBtn.disabled = false;
+    inputField.focus();
+  });
+}
+
+function submitAnswer() {
+  const text = inputField.value.trim();
+  if (!text || !pendingAnswer) return;
+  const resolve = pendingAnswer;
+  pendingAnswer = null;
+  inputField.value = '';
+  inputField.disabled = true;
+  sendBtn.disabled = true;
+  resolve(text);
+}
+
+inputField.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }
+});
+sendBtn.addEventListener('click', submitAnswer);
+
+// Keep typing indicator at end of chat
+chat.appendChild(typing);
+
+function scrollBottom() { chat.scrollTop = chat.scrollHeight; }
+function showTyping()   { typing.classList.add('visible'); scrollBottom(); }
+function hideTyping()   { typing.classList.remove('visible'); }
+
+// ── Typing animation (letter by letter, uneven) ──────────────────
+function typeText(bubble, text) {
+  return new Promise(resolve => {
+    let i = 0;
+    const speed = getSpeed();
+
+    function next() {
+      if (i >= text.length) { setTimeout(resolve, speed.afterMsg); return; }
+      bubble.textContent += text[i];
+      i++;
+      scrollBottom();
+
+      // Uneven timing
+      let delay;
+      const r = Math.random();
+      if      (r < 0.07) delay = speed.charDelay * 5 + Math.random() * 150; // hesitate
+      else if (r < 0.18) delay = speed.charDelay * 2.5 + Math.random() * 60; // pause
+      else if (r < 0.32) delay = speed.charDelay * 0.4 + Math.random() * 15; // burst
+      else                delay = speed.charDelay + Math.random() * 50;       // normal
+
+      if ('.!?,'.includes(text[i - 1])) delay += 100 + Math.random() * 80;
+      setTimeout(next, delay);
+    }
+    next();
+  });
+}
+
+// ── Add a bubble ─────────────────────────────────────────────────
+function addBubble(from, text, instant = false) {
+  return new Promise(resolve => {
+    const row = document.createElement('div');
+    row.className = `row ${from}`;
+
+    if (from === 'ai') {
+      const av = document.createElement('div');
+      av.className = 'row-avatar';
+      row.appendChild(av);
+    }
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    row.appendChild(bubble);
+    chat.insertBefore(row, typing);
+    scrollBottom();
+
+    // Fade in
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      row.classList.add('visible');
+      if (from === 'user' && !instant) {
+        typeText(bubble, text).then(resolve);
+      } else {
+        bubble.textContent = text;
+        scrollBottom();
+        setTimeout(resolve, getSpeed().afterMsg);
+      }
+    }));
+  });
+}
+
+// ── Run the scene ────────────────────────────────────────────────
+let running = false;
+let runId = 0;   // bumped by Reset so an old run stops instead of carrying on
+
+async function runScript() {
+  const speed = getSpeed();
+  const myRun = runId;
+  const stopped = () => myRun !== runId;
+
+  for (let i = 0; i < SCRIPT.length; i++) {
+    const entry = SCRIPT[i];
+
+    if (entry.from === 'ai') {
+      showTyping();
+      await new Promise(r => setTimeout(r, speed.aiThink));
+      if (stopped()) return;
+      hideTyping();
+      await addBubble('ai', entry.text);
+      if (stopped()) return;
+
+    } else if (entry.from === 'user') {
+      let text = entry.text;
+      if (getMode() === 'type') {
+        text = await waitForAnswer();
+        if (stopped()) return;
+        await addBubble('user', text, true);
+      } else {
+        // Brief pause before Charlie types
+        await new Promise(r => setTimeout(r, speed.afterMsg * 1.5));
+        if (stopped()) return;
+        await addBubble('user', text);
+      }
+      if (stopped()) return;
+      if (entry.onSend) entry.onSend(text);
+      // Show AI typing indicator for next AI message
+      if (i + 1 < SCRIPT.length && SCRIPT[i + 1].from === 'ai') {
+        showTyping();
+      }
+
+    } else if (entry.from === 'voice') {
+      await new Promise(r => setTimeout(r, 800));
+      if (stopped()) return;
+      document.getElementById('voiceOverlay').classList.add('visible');
+      break;
+    }
+  }
+  running = false;
+}
+
+function startScene() {
+  if (running) return;
+  running = true;
+  modeSelect.disabled = true;
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('startBtn').style.opacity = '0.4';
+  runScript();
+}
+
+function resetScene() {
+  running = false;
+  runId++;
+  pendingAnswer = null;
+  inputField.value = '';
+  inputField.disabled = true;
+  sendBtn.disabled = true;
+  modeSelect.disabled = false;
+  document.getElementById('voiceOverlay').classList.remove('visible');
+  hideTyping();
+
+  // Remove all bubbles
+  chat.querySelectorAll('.row').forEach(r => r.remove());
+  chat.appendChild(typing);
+
+  // Restore names
+  document.getElementById('headerName').textContent = 'Your New AI Friend';
+  document.getElementById('voiceName').textContent = 'Buddy';
+  inputField.placeholder = 'Message Your New AI Friend…';
+
+  // Re-enable start
+  const btn = document.getElementById('startBtn');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+}
+</script>
+</body>
+</html>
